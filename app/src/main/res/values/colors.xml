@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!--auth-->
+    <color name="hydro_primary">#0288D1</color>
+    <color name="hydro_primary_dark">#01579B</color>
+    <color name="hydro_bg">#F5F9FC</color>
+    <color name="hydro_text_dark">#1A237E</color>
+    <color name="hydro_text_gray">#546E7A</color>
+
 </resources>

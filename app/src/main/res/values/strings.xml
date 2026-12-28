@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">HydroFix UM</string>
+
+    <!--auth-->
+    <string name="auth_title">HydroFix UM</string>
+    <string name="auth_subtitle">Sign in to report or manage water leaks</string>
+    <string name="auth_signup_title">Create Account</string>
+    <string name="auth_hint_name">Full Name</string>
+    <string name="auth_hint_email">Email (e.g., 23123456@siswa.um.edu.my)</string>
+    <string name="auth_hint_password">Password</string>
+    <string name="auth_hint_password_signup">Password (min. 6 characters)</string>
+    <string name="auth_btn_login">Login</string>
+    <string name="auth_btn_signup">Sign Up</string>
+    <string name="auth_go_to_signup">Don\'t have an account? Sign Up</string>
+    <string name="auth_go_to_login">Already have an account? Login</string>
+
 </resources>
