@@ -1,42 +1,57 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+<resources>
     <style name="Base.Theme.HydroFixUM" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Brand & Core Colors -->
         <item name="colorPrimary">@color/primary_blue</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/primary_light</item>
+        <item name="colorOnPrimaryContainer">@color/text_primary</item>
         <item name="colorSecondary">@color/accent_teal</item>
-        <item name="colorOnSecondary">@color/white</item>
-
-        <!-- Background & Surface -->
+        <item name="colorOnSecondary">@color/on_primary</item>
+        <item name="android:colorBackground">@color/bg_off_white</item>
         <item name="android:windowBackground">@color/bg_off_white</item>
+        <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
         <item name="colorSurface">@color/surface_white</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_white</item>
         <item name="colorOnSurface">@color/text_primary</item>
-
-        <!-- Status Bar -->
-        <item name="android:statusBarColor">@color/bg_off_white</item>
-        <item name="android:windowLightStatusBar">true</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/border_gray</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="materialAlertDialogTheme">@style/HydroDialog</item>
     </style>
 
     <style name="Theme.HydroFixUM" parent="Base.Theme.HydroFixUM" />
 
+    <style name="HydroDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="colorPrimary">@color/action_text</item>
+        <item name="colorSurface">@color/surface_white</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+    </style>
+
     <!-- Reusable Primary Button Style -->
     <style name="Widget.HydroFix.PrimaryButton" parent="Widget.Material3.Button">
-        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">@dimen/button_height</item>
         <item name="android:textSize">@dimen/text_body</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="backgroundTint">@color/primary_blue</item>
+        <item name="backgroundTint">@color/action_fill</item>
+        <item name="android:textColor">@color/action_label</item>
         <item name="cornerRadius">@dimen/button_radius</item>
     </style>
 
     <!-- Reusable Outlined Secondary Button Style -->
     <style name="Widget.HydroFix.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:layout_height">@dimen/button_height</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">@dimen/button_height</item>
         <item name="android:textSize">@dimen/text_body</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/primary_blue</item>
+        <item name="android:textColor">@color/action_text</item>
         <item name="strokeColor">@color/primary_blue</item>
         <item name="strokeWidth">1dp</item>
         <item name="cornerRadius">@dimen/button_radius</item>

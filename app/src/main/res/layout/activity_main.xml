@@ -1,67 +1,82 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
+    android:clipChildren="false"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/hydro_bg"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/welcome"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:textColor="@color/hydro_text_dark"
-        android:textSize="26sp" />
+    <ViewFlipper
+        android:id="@+id/tabPages"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/email"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:textColor="@color/hydro_text_dark"
-        android:textSize="16sp" />
+        <include layout="@layout/tab_tickets" />
+        <include layout="@layout/tab_report" />
+        <include layout="@layout/tab_impact" />
+        <include layout="@layout/tab_profile" />
+    </ViewFlipper>
 
-    <TextView
-        android:id="@+id/role"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center"
-        android:textColor="@color/hydro_text_dark"
-        android:textSize="16sp" />
+    <LinearLayout
+        android:id="@+id/bottomActions"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/navigation_height"
+        android:layout_gravity="bottom"
+        android:layout_marginLeft="@dimen/component_gap"
+        android:layout_marginRight="@dimen/component_gap"
+        android:layout_marginBottom="@dimen/screen_padding"
+        android:clipChildren="false"
+        android:orientation="horizontal">
 
-    <Button
-        android:id="@+id/btnDashboard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:backgroundTint="@color/hydro_primary"
-        android:text="Impact Dashboard"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+        <FrameLayout
+            android:id="@+id/navigationBubble"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:background="@drawable/bg_navigation"
+            android:elevation="4dp">
 
-    <Button
-        android:id="@+id/btnLogout"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:text="@string/auth_logout"
-        android:backgroundTint="@color/hydro_primary"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="16sp" />
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                app:elevation="0dp"
+                app:itemPaddingTop="0dp"
+                app:itemPaddingBottom="0dp"
+                app:itemActiveIndicatorStyle="@style/HydroNavigationIndicator"
+                app:itemHorizontalTranslationEnabled="false"
+                app:itemIconSize="28dp"
+                app:itemIconTint="@color/text_primary"
+                app:labelVisibilityMode="unlabeled"
+                app:menu="@menu/main_navigation" />
 
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnOpenReport"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/nav_report"
-        style="@style/Widget.HydroFix.PrimaryButton" />
+            <ImageButton
+                android:id="@+id/expandNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/expand_navigation"
+                android:src="@drawable/ic_menu"
+                android:visibility="gone" />
+        </FrameLayout>
 
-</LinearLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSubmitReport"
+            style="@style/Widget.HydroFix.PrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/btn_submit_report"
+            android:padding="0dp"
+            android:text="@string/btn_submit_report"
+            android:maxLines="1"
+            android:visibility="gone"
+            app:cornerRadius="32dp"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="26dp"
+            app:iconTint="@color/on_primary" />
+    </LinearLayout>
+</FrameLayout>

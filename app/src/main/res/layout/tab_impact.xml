@@ -1,57 +1,35 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.ecocodelabs.hydrofixum.dashboard.DashboardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/hydro_bg"
-    android:fitsSystemWindows="true"
-    tools:context=".dashboard.DashboardActivity">
+    android:id="@+id/impactPage"
+    style="@style/HydroTabPage">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
-
-        <!-- Header -->
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <ImageButton
-                android:id="@+id/btnBack"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
-                android:layout_gravity="start|center_vertical"
-                android:background="?android:attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Back"
-                android:src="@drawable/ic_arrow_back" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:text="Impact Dashboard"
-                android:textColor="@color/hydro_text_dark"
-                android:textSize="28sp"
-                android:textStyle="bold" />
-        </FrameLayout>
+        android:padding="@dimen/screen_padding">
 
         <TextView
+            style="@style/HydroTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/dashboard_title" />
+
+        <TextView
+            style="@style/HydroBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="4dp"
-            android:text="Sample data"
-            android:textColor="@color/hydro_text_gray" />
+            android:layout_marginTop="@dimen/icon_gap"
+            android:text="@string/sample_data" />
 
         <!-- Top: water saved -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            app:cardBackgroundColor="@color/hydro_primary_dark"
+            app:cardBackgroundColor="@color/impact_savings"
             app:cardCornerRadius="20dp"
             app:strokeWidth="0dp">
 
@@ -67,24 +45,27 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:contentDescription="@null"
+                    app:tint="@android:color/white"
                     android:src="@drawable/ic_water_drop" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="Estimated water saved"
-                    android:textColor="@color/white"
+                    android:text="@string/saved"
+                    android:textColor="@android:color/white"
                     android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/tvWaterSaved"
-                    android:layout_width="wrap_content"
+                    android:maxLines="1"
+                    app:autoSizeTextType="uniform"
+                    app:autoSizeMaxTextSize="44sp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/white"
+                    android:textColor="@android:color/white"
                     android:textSize="44sp"
-                    android:textStyle="bold"
-                    tools:text="12,060 L" />
+                    android:textStyle="bold" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -93,7 +74,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="@dimen/card_padding"
             android:baselineAligned="false"
             android:orientation="horizontal">
 
@@ -103,7 +84,7 @@
                 android:layout_height="match_parent"
                 android:layout_marginEnd="8dp"
                 android:layout_weight="1"
-                app:cardBackgroundColor="#FFF1F0"
+                app:cardBackgroundColor="@color/impact_loss_surface"
                 app:cardCornerRadius="20dp"
                 app:strokeWidth="0dp">
 
@@ -112,39 +93,41 @@
                     android:layout_height="match_parent"
                     android:gravity="center"
                     android:orientation="vertical"
-                    android:padding="16dp">
+                    android:padding="@dimen/card_padding">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:text="Still being lost"
-                        android:textColor="@color/hydro_text_gray" />
+                        android:text="@string/losing"
+                        android:textColor="@color/text_secondary" />
 
                     <TextView
                         android:id="@+id/tvWaterLosing"
-                        android:layout_width="wrap_content"
+                        android:maxLines="1"
+                        app:autoSizeTextType="uniform"
+                        app:autoSizeMaxTextSize="32sp"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:textColor="@color/hydro_text_dark"
+                        android:textColor="@color/text_primary"
+                        android:gravity="center"
                         android:textSize="32sp"
-                        android:textStyle="bold"
-                        tools:text="93.6" />
+                        android:textStyle="bold" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="litres per day"
-                        android:textColor="@color/hydro_text_dark" />
+                        android:text="@string/daily"
+                        android:textColor="@color/text_primary" />
 
                     <TextView
                         android:id="@+id/tvOpenCount"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
-                        android:textColor="#B3261E"
-                        android:textStyle="bold"
-                        tools:text="1 open ticket" />
+                        android:textColor="@color/urgent_text"
+                        android:textStyle="bold" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -159,7 +142,7 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    app:cardBackgroundColor="@color/white"
+                    app:cardBackgroundColor="@color/surface_white"
                     app:cardCornerRadius="20dp"
                     app:strokeWidth="0dp">
 
@@ -168,7 +151,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_horizontal"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="@dimen/card_padding">
 
                         <FrameLayout
                             android:layout_width="wrap_content"
@@ -176,25 +159,32 @@
 
                             <com.google.android.material.progressindicator.CircularProgressIndicator
                                 android:id="@+id/pbResolution"
+                                android:contentDescription="@string/resolution"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:max="100"
-                                app:indicatorColor="@color/hydro_primary"
-                                app:indicatorSize="112dp"
-                                app:trackColor="@color/hydro_bg"
-                                app:trackCornerRadius="5dp"
-                                app:trackThickness="10dp"
-                                tools:progress="67" />
+                                app:indicatorColor="@color/primary_blue"
+                                app:indicatorInset="0dp"
+                                app:indicatorSize="@dimen/impact_gauge"
+                                app:trackColor="@color/border_gray"
+                                app:trackCornerRadius="4dp"
+                                app:trackThickness="8dp" />
 
                             <TextView
                                 android:id="@+id/tvResolution"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:padding="14dp"
+                                android:gravity="center"
+                                android:maxLines="1"
+                                app:autoSizeTextType="uniform"
+                                app:autoSizeMinTextSize="12sp"
+                                app:autoSizeMaxTextSize="24sp"
+                                app:autoSizeStepGranularity="1sp"
                                 android:layout_gravity="center"
-                                android:textColor="@color/hydro_text_dark"
+                                android:textColor="@color/text_primary"
                                 android:textSize="24sp"
-                                android:textStyle="bold"
-                                tools:text="67%" />
+                                android:textStyle="bold" />
                         </FrameLayout>
 
                         <TextView
@@ -203,8 +193,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:gravity="center"
-                            android:textColor="@color/hydro_text_gray"
-                            tools:text="2 of 3 resolved" />
+                            android:textColor="@color/text_secondary" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -212,8 +201,8 @@
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    app:cardBackgroundColor="@color/white"
+                    android:layout_marginTop="@dimen/card_padding"
+                    app:cardBackgroundColor="@color/surface_white"
                     app:cardCornerRadius="20dp"
                     app:strokeWidth="0dp">
 
@@ -221,49 +210,48 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
-                        android:padding="16dp">
+                        android:padding="@dimen/card_padding">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Avg repair time"
-                            android:textColor="@color/hydro_text_gray" />
+                            android:text="@string/repair_time"
+                            android:textColor="@color/text_secondary" />
 
                         <TextView
                             android:id="@+id/tvRepairTime"
-                            android:layout_width="wrap_content"
+                            android:maxLines="1"
+                            app:autoSizeTextType="uniform"
+                            app:autoSizeMaxTextSize="24sp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
-                            android:textColor="@color/hydro_text_dark"
+                            android:textColor="@color/text_primary"
                             android:textSize="24sp"
-                            android:textStyle="bold"
-                            tools:text="30.0 h" />
+                            android:textStyle="bold" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
         </LinearLayout>
-        <!-- Recent tickets: rows are added by DashboardActivity -->
+
         <com.google.android.material.card.MaterialCardView
+            style="@style/HydroCard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="20dp"
-            app:strokeWidth="0dp">
+            android:layout_marginTop="@dimen/section_gap">
 
             <LinearLayout
                 android:id="@+id/ticketList"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="16dp">
+                android:orientation="vertical">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    style="@style/HydroHeading"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Recent tickets"
-                    android:textColor="@color/hydro_text_gray" />
+                    android:text="@string/recent" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-</ScrollView>
+</com.ecocodelabs.hydrofixum.dashboard.DashboardView>

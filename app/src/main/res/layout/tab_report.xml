@@ -1,12 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/reportScrollView"
+    android:id="@+id/reportPage"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_off_white"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    style="@style/HydroTabPage">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -33,7 +30,7 @@
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.HydroFix.Card"
             android:layout_width="match_parent"
-            android:layout_height="200dp"
+            android:layout_height="@dimen/report_preview_height"
             android:layout_marginBottom="@dimen/spacing_card">
 
             <FrameLayout
@@ -92,7 +89,8 @@
         <Spinner
             android:id="@+id/spinnerLocation"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/input_height"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/input_height"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="@dimen/spacing_card"
             android:entries="@array/um_locations"
@@ -109,7 +107,8 @@
         <Spinner
             android:id="@+id/spinnerFloor"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/input_height"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/input_height"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="@dimen/spacing_card"
             android:entries="@array/floor_levels"
@@ -126,7 +125,8 @@
         <Spinner
             android:id="@+id/spinnerFacility"
             android:layout_width="match_parent"
-            android:layout_height="@dimen/input_height"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/input_height"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="@dimen/spacing_card"
             android:entries="@array/facility_types"
@@ -141,15 +141,11 @@
             android:textStyle="bold" />
 
         <com.google.android.material.textfield.TextInputLayout
-            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            style="@style/HydroField"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:layout_marginBottom="@dimen/spacing_section"
-            app:boxCornerRadiusTopStart="@dimen/input_radius"
-            app:boxCornerRadiusTopEnd="@dimen/input_radius"
-            app:boxCornerRadiusBottomStart="@dimen/input_radius"
-            app:boxCornerRadiusBottomEnd="@dimen/input_radius">
+            android:layout_marginBottom="@dimen/spacing_section">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescription"
@@ -160,13 +156,5 @@
                 android:hint="@string/hint_description"
                 android:inputType="textMultiLine" />
         </com.google.android.material.textfield.TextInputLayout>
-
-        <!-- Submit Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSubmitReport"
-            style="@style/Widget.HydroFix.PrimaryButton"
-            android:layout_width="match_parent"
-            android:text="@string/btn_submit_report" />
-
     </LinearLayout>
 </ScrollView>

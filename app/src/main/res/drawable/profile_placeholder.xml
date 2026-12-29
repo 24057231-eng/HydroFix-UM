@@ -1,0 +1,10 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <size android:width="88dp" android:height="88dp" />
+            <solid android:color="@color/primary_light" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_person" android:gravity="center"
+        android:width="40dp" android:height="40dp" />
+</layer-list>

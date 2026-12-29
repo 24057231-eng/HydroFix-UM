@@ -1,0 +1,88 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/profilePage"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/HydroTabPage">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/screen_padding"
+        android:gravity="center_horizontal">
+
+        <TextView
+            style="@style/HydroTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/nav_profile" />
+
+        <ImageView
+            android:id="@+id/profilePhoto"
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_marginTop="@dimen/section_gap"
+            android:src="@drawable/profile_placeholder"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/welcome"
+            style="@style/HydroProfileName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/component_gap"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/email"
+            style="@style/HydroBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/icon_gap"
+            android:gravity="center" />
+
+        <TextView
+            android:id="@+id/role"
+            style="@style/HydroBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/component_gap" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/HydroListCard"
+            android:layout_marginTop="@dimen/section_gap">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/btnSettings"
+                    style="@style/HydroActionRow"
+                    android:text="@string/settings"
+                    app:drawableStartCompat="@drawable/ic_settings" />
+
+                <View style="@style/HydroDivider" />
+
+                <TextView
+                    android:id="@+id/btnAbout"
+                    style="@style/HydroActionRow"
+                    android:text="@string/about"
+                    app:drawableStartCompat="@drawable/ic_about" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLogout"
+            style="@style/HydroButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/component_gap"
+            android:text="@string/auth_logout"
+            android:textColor="@android:color/white"
+            app:backgroundTint="@color/sign_out_red" />
+    </LinearLayout>
+</ScrollView>

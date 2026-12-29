@@ -2,9 +2,11 @@ package com.ecocodelabs.hydrofixum;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.ClearCredentialStateRequest;
@@ -12,25 +14,50 @@ import androidx.credentials.CredentialManager;
 import androidx.credentials.CredentialManagerCallback;
 import androidx.credentials.exceptions.ClearCredentialException;
 
+import com.bumptech.glide.Glide;
 import com.ecocodelabs.hydrofixum.auth.LoginActivity;
-import com.ecocodelabs.hydrofixum.report.ReportActivity;
+import com.ecocodelabs.hydrofixum.report.ReportController;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String SELECTED_TAB = "selected_tab";
+    private static final String REPORT_NAV_OPEN = "report_nav_open";
+    private MainTabs tabs;
     private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         if (FirebaseApp.initializeApp(this) != null) auth = FirebaseAuth.getInstance();
-        findViewById(R.id.btnOpenReport).setOnClickListener(v ->
-                startActivity(new Intent(MainActivity.this, ReportActivity.class)));
-        findViewById(R.id.btnLogout).setOnClickListener(v -> signOut());
-        findViewById(R.id.btnDashboard).setOnClickListener(v ->
-                startActivity(new Intent(this, com.ecocodelabs.hydrofixum.dashboard.DashboardActivity.class)));
+        findViewById(R.id.btnLogout).setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.auth_confirm_logout)
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .setPositiveButton(R.string.auth_logout, (dialog, which) -> signOut())
+                        .show());
+        findViewById(R.id.btnSettings).setOnClickListener(v ->
+                startActivity(new Intent(this, SettingsActivity.class)));
+        findViewById(R.id.btnAbout).setOnClickListener(v ->
+                new AboutDialog().show(getSupportFragmentManager(), "about"));
+        new ReportController(this, findViewById(R.id.reportPage));
+        tabs = new MainTabs(findViewById(R.id.main));
+        getOnBackPressedDispatcher().addCallback(this, tabs);
+        if (savedInstanceState != null) {
+            tabs.select(savedInstanceState.getInt(SELECTED_TAB, R.id.navTickets));
+            if (savedInstanceState.getBoolean(REPORT_NAV_OPEN)) tabs.expandReportNavigation();
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putInt(SELECTED_TAB, tabs.selectedId());
+        outState.putBoolean(REPORT_NAV_OPEN, tabs.isReportNavigationExpanded());
+        super.onSaveInstanceState(outState);
     }
 
     @Override
@@ -44,8 +71,13 @@ public class MainActivity extends AppCompatActivity {
         TextView welcome = findViewById(R.id.welcome);
         TextView email = findViewById(R.id.email);
         TextView role = findViewById(R.id.role);
-        welcome.setText(getString(R.string.auth_welcome,
-                user.getDisplayName() != null ? user.getDisplayName() : user.getEmail()));
+        ImageView avatar = findViewById(R.id.profilePhoto);
+        Glide.with(this).load(user.getPhotoUrl())
+                .placeholder(R.drawable.profile_placeholder)
+                .error(R.drawable.profile_placeholder)
+                .circleCrop()
+                .into(avatar);
+        welcome.setText(user.getDisplayName() != null ? user.getDisplayName() : user.getEmail());
         email.setText(user.getEmail());
         // Display only. Backend authorization must independently enforce the claim.
         role.setText(null);

@@ -11,16 +11,59 @@
     <string name="auth_failed">Please choose your UM Google account. If you’re already using it, check your internet connection and try again.</string>
     <string name="auth_retry">Try again</string>
     <string name="auth_logout">Sign out</string>
-    <string name="auth_welcome">Welcome, %1$s</string>
+    <string name="auth_confirm_logout">Sign out of HydroFix UM?</string>
     <string name="auth_admin">Maintenance/Admin</string>
     <string name="auth_student">Student</string>
     <string name="auth_clear_failed">Signed out. Google could not reset the account picker.</string>
 
-    <!-- Bottom Navigation -->
+    <string name="ai_title">HydroFix UM Module 3 Test</string>
+    <string name="api_key">Gemini API key</string>
+    <string name="api_fallback">Leave blank to test fallback.</string>
+    <string name="model_id">Model ID from Google AI Studio</string>
+    <string name="facility">Facility type</string>
+    <string name="photo_preview">Selected leak photo preview</string>
+    <string name="pick_photo">Pick Photo from Gallery</string>
+    <string name="analyze">Run AI Classification</string>
+    <string name="result_placeholder">Result will appear here.</string>
+
+    <string name="dashboard_title">Impact Dashboard</string>
+    <string name="sample_data">Sample data</string>
+    <string name="saved">Estimated water saved</string>
+    <string name="losing">Still being lost</string>
+    <string name="daily">litres per day</string>
+    <string name="resolution">Resolution rate</string>
+    <string name="repair_time">Avg repair time</string>
+    <string name="recent">Recent tickets</string>
+    <string name="ticket_open">Open</string>
+    <string name="ticket_fixed">Fixed in %1$.0f h</string>
+
     <string name="nav_tickets">Tickets</string>
     <string name="nav_report">Report</string>
     <string name="nav_impact">Impact</string>
     <string name="nav_profile">Profile</string>
+    <string name="tickets_title">My tickets</string>
+    <string name="tickets_placeholder">Ticket tracking is coming soon. You’ll be able to follow repair updates here.</string>
+
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Report campus water leaks and dispenser faults, track repairs, and monitor water savings at Universiti Malaya.</string>
+    <string name="about_team">Developed by UM Fsktm Students</string>
+    <string name="about_sdg">SDG 6 — Clean Water and Sanitation</string>
+    <string name="close">Close</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="permissions">Permissions</string>
+    <string name="notifications">Notifications</string>
+    <string name="camera">Camera</string>
+    <string name="notifications_purpose">Receive ticket status updates.</string>
+    <string name="camera_purpose">Take photos for fault reports.</string>
+    <string name="allowed">Allowed</string>
+    <string name="not_allowed">Not allowed</string>
+    <string name="permission_settings_unavailable">Open Android Settings and select HydroFix UM under Apps.</string>
 
     <!-- Module 2: Report Fault Screen -->
     <string name="title_report_fault">Report a Fault</string>
@@ -34,6 +77,7 @@
     <string name="label_description">Additional Notes (Optional)</string>
     <string name="hint_description">e.g., Near Block A toilet entrance</string>
     <string name="btn_submit_report">Submit Report</string>
+    <string name="expand_navigation">Show navigation tabs</string>
 
     <!-- Dropdown Arrays for Module 2 -->
     <string-array name="um_locations">
@@ -67,4 +111,12 @@
     </string-array>
     <string name="desc_fault_photo">Fault photo preview</string>
 
+
+    <string name="report_camera_denied">Camera permission is required to take photos.</string>
+    <string name="report_camera_unavailable">No camera app is available. Choose a photo from the gallery.</string>
+    <string name="report_photo_required">Please take a photo or choose one from the gallery.</string>
+    <string name="report_location_required">Please select a faculty or college.</string>
+    <string name="report_floor_required">Please select a floor level.</string>
+    <string name="report_facility_required">Please select a facility type.</string>
+    <string name="report_summary">Report summary\n%1$s • %2$s • %3$s</string>
 </resources>
