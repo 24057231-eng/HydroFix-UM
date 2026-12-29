@@ -23,4 +23,5 @@
     <color name="fixed_text">#6EE7B7</color>
     <color name="urgent_text">#FCA5A5</color>
     <color name="navigation_highlight">#394960</color>
+    <color name="impact_loss_surface">@color/status_urgent_bg</color>
 </resources>

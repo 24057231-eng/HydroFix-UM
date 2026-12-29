@@ -1,6 +1,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
+    android:clipChildren="false"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -15,32 +16,67 @@
         <include layout="@layout/tab_profile" />
     </ViewFlipper>
 
-    <FrameLayout
+    <LinearLayout
+        android:id="@+id/bottomActions"
         android:layout_width="match_parent"
-        android:id="@+id/navigationBubble"
         android:layout_height="@dimen/navigation_height"
-        android:layout_gravity="bottom|center_horizontal"
+        android:layout_gravity="bottom"
         android:layout_marginLeft="@dimen/component_gap"
         android:layout_marginRight="@dimen/component_gap"
         android:layout_marginBottom="@dimen/screen_padding"
-        android:background="@drawable/bg_navigation"
-        android:elevation="4dp">
+        android:clipChildren="false"
+        android:orientation="horizontal">
 
-        <com.google.android.material.bottomnavigation.BottomNavigationView
-            android:id="@+id/bottomNavigation"
-            android:layout_width="match_parent"
+        <FrameLayout
+            android:id="@+id/navigationBubble"
+            android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:background="@android:color/transparent"
-            android:paddingLeft="8dp"
-            android:paddingRight="8dp"
-            app:elevation="0dp"
-            app:itemPaddingTop="0dp"
-            app:itemPaddingBottom="0dp"
-            app:itemActiveIndicatorStyle="@style/HydroNavigationIndicator"
-            app:itemHorizontalTranslationEnabled="false"
-            app:itemIconSize="28dp"
-            app:itemIconTint="@color/text_primary"
-            app:labelVisibilityMode="unlabeled"
-            app:menu="@menu/main_navigation" />
-    </FrameLayout>
+            android:layout_weight="1"
+            android:background="@drawable/bg_navigation"
+            android:elevation="4dp">
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/bottomNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@android:color/transparent"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                app:elevation="0dp"
+                app:itemPaddingTop="0dp"
+                app:itemPaddingBottom="0dp"
+                app:itemActiveIndicatorStyle="@style/HydroNavigationIndicator"
+                app:itemHorizontalTranslationEnabled="false"
+                app:itemIconSize="28dp"
+                app:itemIconTint="@color/text_primary"
+                app:labelVisibilityMode="unlabeled"
+                app:menu="@menu/main_navigation" />
+
+            <ImageButton
+                android:id="@+id/expandNavigation"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/expand_navigation"
+                android:src="@drawable/ic_menu"
+                android:visibility="gone" />
+        </FrameLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSubmitReport"
+            style="@style/Widget.HydroFix.PrimaryButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:contentDescription="@string/btn_submit_report"
+            android:padding="0dp"
+            android:text="@string/btn_submit_report"
+            android:maxLines="1"
+            android:visibility="gone"
+            app:cornerRadius="32dp"
+            app:iconGravity="textStart"
+            app:iconPadding="0dp"
+            app:iconSize="26dp"
+            app:iconTint="@color/on_primary" />
+    </LinearLayout>
 </FrameLayout>

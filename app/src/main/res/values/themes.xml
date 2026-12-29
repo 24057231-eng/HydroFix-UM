@@ -1,10 +1,11 @@
 <resources>
-    <style name="Theme.HydroFixUM" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.HydroFixUM" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="colorPrimary">@color/primary_blue</item>
         <item name="colorOnPrimary">@color/on_primary</item>
         <item name="colorPrimaryContainer">@color/primary_light</item>
         <item name="colorOnPrimaryContainer">@color/text_primary</item>
         <item name="colorSecondary">@color/accent_teal</item>
+        <item name="colorOnSecondary">@color/on_primary</item>
         <item name="android:colorBackground">@color/bg_off_white</item>
         <item name="android:windowBackground">@color/bg_off_white</item>
         <item name="android:windowLightStatusBar">?attr/isLightTheme</item>
@@ -18,10 +19,73 @@
         <item name="materialAlertDialogTheme">@style/HydroDialog</item>
     </style>
 
+    <style name="Theme.HydroFixUM" parent="Base.Theme.HydroFixUM" />
+
     <style name="HydroDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
         <item name="colorPrimary">@color/action_text</item>
         <item name="colorSurface">@color/surface_white</item>
         <item name="colorOnSurface">@color/text_primary</item>
         <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+    </style>
+
+    <!-- Reusable Primary Button Style -->
+    <style name="Widget.HydroFix.PrimaryButton" parent="Widget.Material3.Button">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="backgroundTint">@color/action_fill</item>
+        <item name="android:textColor">@color/action_label</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+    </style>
+
+    <!-- Reusable Outlined Secondary Button Style -->
+    <style name="Widget.HydroFix.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/action_text</item>
+        <item name="strokeColor">@color/primary_blue</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">@dimen/button_radius</item>
+    </style>
+
+    <!-- Reusable Card Style -->
+    <style name="Widget.HydroFix.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/surface_white</item>
+        <item name="cardCornerRadius">@dimen/card_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="strokeColor">@color/border_gray</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+
+    <!-- Reusable Text Styles -->
+    <style name="TextAppearance.HydroFix.Title" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">@dimen/text_screen_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.HydroFix.SectionHeading" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textSize">@dimen/text_section_heading</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.HydroFix.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">@dimen/text_body</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="TextAppearance.HydroFix.Caption" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textColor">@color/text_secondary</item>
     </style>
 </resources>

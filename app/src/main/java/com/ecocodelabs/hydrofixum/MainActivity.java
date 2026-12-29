@@ -16,6 +16,7 @@ import androidx.credentials.exceptions.ClearCredentialException;
 
 import com.bumptech.glide.Glide;
 import com.ecocodelabs.hydrofixum.auth.LoginActivity;
+import com.ecocodelabs.hydrofixum.report.ReportController;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
@@ -23,6 +24,7 @@ import com.google.firebase.auth.FirebaseUser;
 
 public class MainActivity extends AppCompatActivity {
     private static final String SELECTED_TAB = "selected_tab";
+    private static final String REPORT_NAV_OPEN = "report_nav_open";
     private MainTabs tabs;
     private FirebaseAuth auth;
 
@@ -42,16 +44,19 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, SettingsActivity.class)));
         findViewById(R.id.btnAbout).setOnClickListener(v ->
                 new AboutDialog().show(getSupportFragmentManager(), "about"));
+        new ReportController(this, findViewById(R.id.reportPage));
         tabs = new MainTabs(findViewById(R.id.main));
         getOnBackPressedDispatcher().addCallback(this, tabs);
         if (savedInstanceState != null) {
             tabs.select(savedInstanceState.getInt(SELECTED_TAB, R.id.navTickets));
+            if (savedInstanceState.getBoolean(REPORT_NAV_OPEN)) tabs.expandReportNavigation();
         }
     }
 
     @Override
     protected void onSaveInstanceState(Bundle outState) {
         outState.putInt(SELECTED_TAB, tabs.selectedId());
+        outState.putBoolean(REPORT_NAV_OPEN, tabs.isReportNavigationExpanded());
         super.onSaveInstanceState(outState);
     }
 
