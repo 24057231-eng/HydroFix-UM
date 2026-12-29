@@ -50,7 +50,7 @@ public class ThemeLayoutTest {
             TextView welcome = home.findViewById(R.id.welcome);
             TextView email = home.findViewById(R.id.email);
             TextView role = home.findViewById(R.id.role);
-            welcome.setText(context.getString(R.string.auth_welcome, "A long name for a UM account"));
+            welcome.setText("A long name for a UM account");
             email.setText("long.student.address@siswa.um.edu.my");
             role.setText(R.string.auth_admin);
 
@@ -64,7 +64,7 @@ public class ThemeLayoutTest {
             assertTrue(email.getLineCount() > 1);
             View bar = home.findViewById(R.id.bottomNavigation);
             assertTrue(pages.getCurrentView().getPaddingBottom() >= bar.getHeight());
-            for (int id : new int[]{R.id.btnLogout, R.id.navTickets, R.id.navReport, R.id.navImpact, R.id.navProfile}) {
+            for (int id : new int[]{R.id.btnSettings, R.id.btnAbout, R.id.btnLogout, R.id.navTickets, R.id.navReport, R.id.navImpact, R.id.navProfile}) {
                 assertTrue(home.findViewById(id).getHeight() >= Math.round(48 * density));
             }
         }

@@ -1,4 +1,5 @@
 <resources>
+    <color name="sign_out_red">#B91C1C</color>
     <color name="primary_blue">#0288D1</color>
     <color name="primary_light">#E1F5FE</color>
     <color name="accent_teal">#009688</color>

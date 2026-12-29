@@ -11,7 +11,7 @@
     <string name="auth_failed">Please choose your UM Google account. If you’re already using it, check your internet connection and try again.</string>
     <string name="auth_retry">Try again</string>
     <string name="auth_logout">Sign out</string>
-    <string name="auth_welcome">Welcome, %1$s</string>
+    <string name="auth_confirm_logout">Sign out of HydroFix UM?</string>
     <string name="auth_admin">Maintenance/Admin</string>
     <string name="auth_student">Student</string>
     <string name="auth_clear_failed">Signed out. Google could not reset the account picker.</string>
@@ -45,4 +45,25 @@
     <string name="tickets_placeholder">Ticket tracking is coming soon. You’ll be able to follow repair updates here.</string>
     <string name="report_title">Report a fault</string>
     <string name="report_placeholder">Reporting is coming soon. You’ll be able to add a photo and campus location for a leak or dispenser fault.</string>
+
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="about">About</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_description">Report campus water leaks and dispenser faults, track repairs, and monitor water savings at Universiti Malaya.</string>
+    <string name="about_team">Developed by UM Fsktm Students</string>
+    <string name="about_sdg">SDG 6 — Clean Water and Sanitation</string>
+    <string name="close">Close</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_system">System default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="permissions">Permissions</string>
+    <string name="notifications">Notifications</string>
+    <string name="camera">Camera</string>
+    <string name="notifications_purpose">Receive ticket status updates.</string>
+    <string name="camera_purpose">Take photos for fault reports.</string>
+    <string name="allowed">Allowed</string>
+    <string name="not_allowed">Not allowed</string>
+    <string name="permission_settings_unavailable">Open Android Settings and select HydroFix UM under Apps.</string>
 </resources>
