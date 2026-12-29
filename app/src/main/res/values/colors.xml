@@ -1,13 +1,29 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
-
-    <!--auth-->
-    <color name="hydro_primary">#0288D1</color>
-    <color name="hydro_primary_dark">#01579B</color>
-    <color name="hydro_bg">#F5F9FC</color>
-    <color name="hydro_text_dark">#1A237E</color>
-    <color name="hydro_text_gray">#546E7A</color>
-
+    <color name="primary_blue">#0288D1</color>
+    <color name="primary_light">#E1F5FE</color>
+    <color name="accent_teal">#009688</color>
+    <color name="bg_off_white">#F8FAFC</color>
+    <color name="surface_white">#FFFFFF</color>
+    <color name="text_primary">#1E293B</color>
+    <color name="text_secondary">#64748B</color>
+    <color name="border_gray">#E2E8F0</color>
+    <color name="status_pending">#F59E0B</color>
+    <color name="status_pending_bg">#FEF3C7</color>
+    <color name="status_progress">#3B82F6</color>
+    <color name="status_progress_bg">#DBEAFE</color>
+    <color name="status_fixed">#10B981</color>
+    <color name="status_fixed_bg">#D1FAE5</color>
+    <color name="status_urgent">#EF4444</color>
+    <color name="status_urgent_bg">#FEE2E2</color>
+    <color name="on_primary">#00121C</color>
+    <color name="action_text">#03689F</color>
+    <color name="impact_text">#00766B</color>
+    <color name="pending_text">#854500</color>
+    <color name="progress_text">#1E40AF</color>
+    <color name="fixed_text">#065F46</color>
+    <color name="urgent_text">#991B1B</color>
+    <!-- Launcher artwork stays the same in both modes. -->
+    <color name="launcher_green">#3DDC84</color>
+    <color name="launcher_grid">#33FFFFFF</color>
+    <color name="launcher_shadow">#44000000</color>
 </resources>

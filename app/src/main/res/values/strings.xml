@@ -15,4 +15,26 @@
     <string name="auth_admin">Maintenance/Admin</string>
     <string name="auth_student">Student</string>
     <string name="auth_clear_failed">Signed out. Google could not reset the account picker.</string>
+
+    <string name="ai_title">HydroFix UM Module 3 Test</string>
+    <string name="api_key">Gemini API key</string>
+    <string name="api_fallback">Leave blank to test fallback.</string>
+    <string name="model_id">Model ID from Google AI Studio</string>
+    <string name="facility">Facility type</string>
+    <string name="photo_preview">Selected leak photo preview</string>
+    <string name="pick_photo">Pick Photo from Gallery</string>
+    <string name="analyze">Run AI Classification</string>
+    <string name="result_placeholder">Result will appear here.</string>
+
+    <string name="dashboard_title">Impact Dashboard</string>
+    <string name="back">Back</string>
+    <string name="sample_data">Sample data</string>
+    <string name="saved">Estimated water saved</string>
+    <string name="losing">Still being lost</string>
+    <string name="daily">litres per day</string>
+    <string name="resolution">Resolution rate</string>
+    <string name="repair_time">Avg repair time</string>
+    <string name="recent">Recent tickets</string>
+    <string name="ticket_open">Open</string>
+    <string name="ticket_fixed">Fixed in %1$.0f h</string>
 </resources>
