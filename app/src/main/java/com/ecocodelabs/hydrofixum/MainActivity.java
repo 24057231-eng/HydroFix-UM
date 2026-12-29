@@ -13,6 +13,7 @@ import androidx.credentials.CredentialManagerCallback;
 import androidx.credentials.exceptions.ClearCredentialException;
 
 import com.ecocodelabs.hydrofixum.auth.LoginActivity;
+import com.ecocodelabs.hydrofixum.report.ReportActivity;
 import com.google.firebase.FirebaseApp;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
@@ -25,6 +26,8 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         if (FirebaseApp.initializeApp(this) != null) auth = FirebaseAuth.getInstance();
+        findViewById(R.id.btnOpenReport).setOnClickListener(v ->
+                startActivity(new Intent(MainActivity.this, ReportActivity.class)));
         findViewById(R.id.btnLogout).setOnClickListener(v -> signOut());
     }
 
