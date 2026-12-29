@@ -29,6 +29,8 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.btnOpenReport).setOnClickListener(v ->
                 startActivity(new Intent(MainActivity.this, ReportActivity.class)));
         findViewById(R.id.btnLogout).setOnClickListener(v -> signOut());
+        findViewById(R.id.btnDashboard).setOnClickListener(v ->
+                startActivity(new Intent(this, com.ecocodelabs.hydrofixum.dashboard.DashboardActivity.class)));
     }
 
     @Override

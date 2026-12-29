@@ -43,6 +43,10 @@
         <activity
             android:name=".report.ReportActivity"
             android:exported="false" />
+        <!-- Module 5: set exported="false" once the app links to this screen -->
+        <activity
+            android:name=".dashboard.DashboardActivity"
+            android:exported="true" />
     </application>
 
 </manifest>
