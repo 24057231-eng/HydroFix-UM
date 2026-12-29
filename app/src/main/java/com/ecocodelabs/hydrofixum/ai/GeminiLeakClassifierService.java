@@ -22,8 +22,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class GeminiLeakClassifierService {
-    private static final String ENDPOINT_TEMPLATE =
-            "[https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent](https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent)";
+    private static final String ENDPOINT_PREFIX =
+        "https://generativelanguage.googleapis.com/v1beta/models/";
+    private static final String ENDPOINT_SUFFIX = ":generateContent";
     private static final int CONNECT_TIMEOUT_MS = 8000;
     private static final int READ_TIMEOUT_MS = 15000;
     private static final int MAX_IMAGE_DIM_PX = 1024;
@@ -166,7 +167,7 @@ public class GeminiLeakClassifierService {
     }
 
     private String postToGemini(String jsonBody) throws IOException {
-        String urlStr = String.format(ENDPOINT_TEMPLATE, modelId);
+        String urlStr = ENDPOINT_PREFIX + modelId + ENDPOINT_SUFFIX;
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         try {
             conn.setRequestMethod("POST");
