@@ -26,4 +26,5 @@
     <color name="launcher_green">#3DDC84</color>
     <color name="launcher_grid">#33FFFFFF</color>
     <color name="launcher_shadow">#44000000</color>
+    <color name="navigation_highlight">#EFF2F6</color>
 </resources>

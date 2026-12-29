@@ -22,4 +22,5 @@
     <color name="progress_text">#93C5FD</color>
     <color name="fixed_text">#6EE7B7</color>
     <color name="urgent_text">#FCA5A5</color>
+    <color name="navigation_highlight">#394960</color>
 </resources>

@@ -1,62 +1,46 @@
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fitsSystemWindows="true"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <ViewFlipper
+        android:id="@+id/tabPages"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="@dimen/screen_padding"
-        android:gravity="center">
+        android:layout_height="match_parent">
 
-        <ImageView
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:src="@drawable/ic_water_drop"
-            app:tint="@color/primary_blue"
-            android:importantForAccessibility="no" />
+        <include layout="@layout/tab_tickets" />
+        <include layout="@layout/tab_report" />
+        <include layout="@layout/tab_impact" />
+        <include layout="@layout/tab_profile" />
+    </ViewFlipper>
 
-        <TextView
-            android:id="@+id/welcome"
-            style="@style/HydroTitle"
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:id="@+id/navigationBubble"
+        android:layout_height="@dimen/navigation_height"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginLeft="@dimen/component_gap"
+        android:layout_marginRight="@dimen/component_gap"
+        android:layout_marginBottom="@dimen/screen_padding"
+        android:background="@drawable/bg_navigation"
+        android:elevation="4dp">
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/bottomNavigation"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/component_gap"
-            android:gravity="center" />
-
-        <TextView
-            android:id="@+id/email"
-            style="@style/HydroBody"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/icon_gap"
-            android:gravity="center" />
-
-        <TextView
-            android:id="@+id/role"
-            style="@style/HydroBadge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/component_gap" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDashboard"
-            style="@style/HydroButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/section_gap"
-            android:text="@string/dashboard_title" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnLogout"
-            style="@style/HydroButton.Outlined"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/component_gap"
-            android:text="@string/auth_logout" />
-    </LinearLayout>
-</ScrollView>
+            android:layout_height="match_parent"
+            android:background="@android:color/transparent"
+            android:paddingLeft="8dp"
+            android:paddingRight="8dp"
+            app:elevation="0dp"
+            app:itemPaddingTop="0dp"
+            app:itemPaddingBottom="0dp"
+            app:itemActiveIndicatorStyle="@style/HydroNavigationIndicator"
+            app:itemHorizontalTranslationEnabled="false"
+            app:itemIconSize="28dp"
+            app:itemIconTint="@color/text_primary"
+            app:labelVisibilityMode="unlabeled"
+            app:menu="@menu/main_navigation" />
+    </FrameLayout>
+</FrameLayout>

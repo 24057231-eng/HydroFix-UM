@@ -27,7 +27,6 @@
     <string name="result_placeholder">Result will appear here.</string>
 
     <string name="dashboard_title">Impact Dashboard</string>
-    <string name="back">Back</string>
     <string name="sample_data">Sample data</string>
     <string name="saved">Estimated water saved</string>
     <string name="losing">Still being lost</string>
@@ -37,4 +36,13 @@
     <string name="recent">Recent tickets</string>
     <string name="ticket_open">Open</string>
     <string name="ticket_fixed">Fixed in %1$.0f h</string>
+
+    <string name="nav_tickets">Tickets</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_impact">Impact</string>
+    <string name="nav_profile">Profile</string>
+    <string name="tickets_title">My tickets</string>
+    <string name="tickets_placeholder">Ticket tracking is coming soon. You’ll be able to follow repair updates here.</string>
+    <string name="report_title">Report a fault</string>
+    <string name="report_placeholder">Reporting is coming soon. You’ll be able to add a photo and campus location for a leak or dispenser fault.</string>
 </resources>

@@ -8,4 +8,7 @@
     <dimen name="field_radius">8dp</dimen>
     <dimen name="badge_radius">16dp</dimen>
     <dimen name="card_padding">16dp</dimen>
+    <dimen name="navigation_height">64dp</dimen>
+    <!-- Bar height plus the gap above the system navigation area. -->
+    <dimen name="navigation_clearance">80dp</dimen>
 </resources>

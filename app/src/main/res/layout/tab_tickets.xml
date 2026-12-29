@@ -1,0 +1,39 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ticketsPage"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    style="@style/HydroTabPage">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="@dimen/screen_padding">
+
+        <ImageView
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_assignment"
+            app:tint="@color/primary_blue" />
+
+        <TextView
+            style="@style/HydroTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/component_gap"
+            android:gravity="center"
+            android:text="@string/tickets_title" />
+
+        <TextView
+            style="@style/HydroBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/icon_gap"
+            android:gravity="center"
+            android:textColor="@color/text_secondary"
+            android:text="@string/tickets_placeholder" />
+    </LinearLayout>
+</ScrollView>

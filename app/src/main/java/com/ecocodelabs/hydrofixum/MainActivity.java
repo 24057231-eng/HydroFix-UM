@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.credentials.ClearCredentialStateRequest;
@@ -18,16 +19,28 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 public class MainActivity extends AppCompatActivity {
+    private static final String SELECTED_TAB = "selected_tab";
+    private MainTabs tabs;
     private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
         if (FirebaseApp.initializeApp(this) != null) auth = FirebaseAuth.getInstance();
         findViewById(R.id.btnLogout).setOnClickListener(v -> signOut());
-        findViewById(R.id.btnDashboard).setOnClickListener(v ->
-                startActivity(new Intent(this, com.ecocodelabs.hydrofixum.dashboard.DashboardActivity.class)));
+        tabs = new MainTabs(findViewById(R.id.main));
+        getOnBackPressedDispatcher().addCallback(this, tabs);
+        if (savedInstanceState != null) {
+            tabs.select(savedInstanceState.getInt(SELECTED_TAB, R.id.navTickets));
+        }
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putInt(SELECTED_TAB, tabs.selectedId());
+        super.onSaveInstanceState(outState);
     }
 
     @Override

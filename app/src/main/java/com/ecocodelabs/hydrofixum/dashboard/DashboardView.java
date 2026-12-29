@@ -1,14 +1,16 @@
 package com.ecocodelabs.hydrofixum.dashboard;
 
 import android.content.res.ColorStateList;
-import android.os.Bundle;
+import android.content.Context;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.widget.ScrollView;
 import android.view.View;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.ColorRes;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.widget.TextViewCompat;
 
 import com.ecocodelabs.hydrofixum.R;
@@ -18,15 +20,17 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
-public class DashboardActivity extends AppCompatActivity {
+public class DashboardView extends ScrollView {
     private static final int MAX_RECENT_TICKETS = 5;
     private static final double MS_PER_HOUR = 60.0 * 60.0 * 1000.0;
 
+    public DashboardView(Context context, AttributeSet attrs) {
+        super(context, attrs);
+    }
+
     @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_dashboard);
-        findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+    protected void onFinishInflate() {
+        super.onFinishInflate();
 
         TicketDataSource source = new SampleTicketDataSource();
         List<TicketRecord> tickets = source.getTickets();
@@ -67,7 +71,7 @@ public class DashboardActivity extends AppCompatActivity {
 
         for (int i = 0; i < count; i++) {
             TicketRecord ticket = newestFirst.get(i);
-            View row = getLayoutInflater().inflate(R.layout.item_ticket, ticketList, false);
+            View row = LayoutInflater.from(getContext()).inflate(R.layout.item_ticket, ticketList, false);
             TextView tvFacility = row.findViewById(R.id.tvTicketFacility);
             TextView tvSeverity = row.findViewById(R.id.tvTicketSeverity);
             TextView tvStatus = row.findViewById(R.id.tvTicketStatus);
@@ -91,7 +95,7 @@ public class DashboardActivity extends AppCompatActivity {
 
             if (ticket.isFixed()) {
                 double hours = (ticket.getFixedAtMs() - ticket.getReportedAtMs()) / MS_PER_HOUR;
-                tvStatus.setText(getString(R.string.ticket_fixed, hours));
+                tvStatus.setText(getContext().getString(R.string.ticket_fixed, hours));
                 styleBadge(tvStatus, R.color.status_fixed, R.color.status_fixed_bg, R.color.fixed_text);
             } else {
                 tvStatus.setText(R.string.ticket_open);
@@ -103,8 +107,8 @@ public class DashboardActivity extends AppCompatActivity {
 
     private void styleBadge(TextView view, @ColorRes int accent,
                             @ColorRes int background, @ColorRes int foreground) {
-        TextViewCompat.setCompoundDrawableTintList(view, ColorStateList.valueOf(getColor(accent)));
-        view.setBackgroundTintList(ColorStateList.valueOf(getColor(background)));
-        view.setTextColor(getColor(foreground));
+        TextViewCompat.setCompoundDrawableTintList(view, ColorStateList.valueOf(getContext().getColor(accent)));
+        view.setBackgroundTintList(ColorStateList.valueOf(getContext().getColor(background)));
+        view.setTextColor(getContext().getColor(foreground));
     }
 }
