@@ -1,24 +1,80 @@
 package com.ecocodelabs.hydrofixum;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.core.content.ContextCompat;
+import androidx.credentials.ClearCredentialStateRequest;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.exceptions.ClearCredentialException;
+
+import com.ecocodelabs.hydrofixum.auth.LoginActivity;
+import com.google.firebase.FirebaseApp;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class MainActivity extends AppCompatActivity {
+    private FirebaseAuth auth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+        if (FirebaseApp.initializeApp(this) != null) auth = FirebaseAuth.getInstance();
+        findViewById(R.id.btnLogout).setOnClickListener(v -> signOut());
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        FirebaseUser user = auth == null ? null : auth.getCurrentUser();
+        if (user == null) {
+            showLogin();
+            return;
+        }
+        TextView welcome = findViewById(R.id.welcome);
+        TextView email = findViewById(R.id.email);
+        TextView role = findViewById(R.id.role);
+        welcome.setText(getString(R.string.auth_welcome,
+                user.getDisplayName() != null ? user.getDisplayName() : user.getEmail()));
+        email.setText(user.getEmail());
+        // Display only. Backend authorization must independently enforce the claim.
+        role.setText(null);
+        user.getIdToken(false).addOnSuccessListener(this, token -> {
+            if (user.equals(auth.getCurrentUser())) {
+                role.setText(Boolean.TRUE.equals(token.getClaims().get("admin"))
+                        ? R.string.auth_admin : R.string.auth_student);
+            }
         });
+    }
+
+    private void signOut() {
+        findViewById(R.id.btnLogout).setEnabled(false);
+        auth.signOut();
+        CredentialManager.create(this).clearCredentialStateAsync(new ClearCredentialStateRequest(),
+                null, ContextCompat.getMainExecutor(this),
+                new CredentialManagerCallback<Void, ClearCredentialException>() {
+                    @Override
+                    public void onResult(Void result) {
+                        showLogin();
+                    }
+
+                    @Override
+                    public void onError(ClearCredentialException error) {
+                        Toast.makeText(MainActivity.this, R.string.auth_clear_failed, Toast.LENGTH_SHORT).show();
+                        showLogin();
+                    }
+                });
+    }
+
+    private void showLogin() {
+        if (isFinishing() || isDestroyed()) return;
+        startActivity(new Intent(this, LoginActivity.class)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        finish();
     }
 }
