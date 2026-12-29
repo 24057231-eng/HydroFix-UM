@@ -15,4 +15,56 @@
     <string name="auth_admin">Maintenance/Admin</string>
     <string name="auth_student">Student</string>
     <string name="auth_clear_failed">Signed out. Google could not reset the account picker.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_tickets">Tickets</string>
+    <string name="nav_report">Report</string>
+    <string name="nav_impact">Impact</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Module 2: Report Fault Screen -->
+    <string name="title_report_fault">Report a Fault</string>
+    <string name="subtitle_report_fault">Snap a photo and tag the location to help UM save water.</string>
+    <string name="hint_upload_photo">Tap below to take a photo or upload</string>
+    <string name="btn_take_photo">Take Photo</string>
+    <string name="btn_choose_gallery">Gallery</string>
+    <string name="label_location">Faculty / College</string>
+    <string name="label_floor">Floor / Level</string>
+    <string name="label_facility">Facility Type</string>
+    <string name="label_description">Additional Notes (Optional)</string>
+    <string name="hint_description">e.g., Near Block A toilet entrance</string>
+    <string name="btn_submit_report">Submit Report</string>
+
+    <!-- Dropdown Arrays for Module 2 -->
+    <string-array name="um_locations">
+        <item>Select Location</item>
+        <item>FSKTM (Faculty of Computer Science)</item>
+        <item>Faculty of Engineering</item>
+        <item>Faculty of Science</item>
+        <item>Perpustakaan (Main Library)</item>
+        <item>KK1 (Tuanku Abdul Rahman)</item>
+        <item>KK2 (Tuanku Bahiyah)</item>
+        <item>KK8 (Kinabalu)</item>
+        <item>KK12 (Raja Dr. Nazrin Shah)</item>
+        <item>DTC (Dewan Tunku Canselor)</item>
+    </string-array>
+
+    <string-array name="floor_levels">
+        <item>Select Floor</item>
+        <item>Ground Floor</item>
+        <item>Level 1</item>
+        <item>Level 2</item>
+        <item>Level 3</item>
+        <item>Level 4+</item>
+    </string-array>
+
+    <string-array name="facility_types">
+        <item>Select Facility</item>
+        <item>Water Dispenser</item>
+        <item>Water Tap / Faucet</item>
+        <item>Pipe Leak</item>
+        <item>Toilet / Flush</item>
+    </string-array>
+    <string name="desc_fault_photo">Fault photo preview</string>
+
 </resources>
