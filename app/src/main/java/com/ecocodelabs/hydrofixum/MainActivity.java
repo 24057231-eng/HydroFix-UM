@@ -26,6 +26,8 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         if (FirebaseApp.initializeApp(this) != null) auth = FirebaseAuth.getInstance();
         findViewById(R.id.btnLogout).setOnClickListener(v -> signOut());
+        findViewById(R.id.btnDashboard).setOnClickListener(v ->
+                startActivity(new Intent(this, com.ecocodelabs.hydrofixum.dashboard.DashboardActivity.class)));
     }
 
     @Override
