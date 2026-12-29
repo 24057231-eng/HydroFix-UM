@@ -4,15 +4,15 @@
     <!--auth-->
     <string name="auth_title">HydroFix UM</string>
     <string name="auth_subtitle">Sign in to report or manage water leaks</string>
-    <string name="auth_signup_title">Create Account</string>
-    <string name="auth_signup_subtitle">Register to report or manage water leaks</string>
-    <string name="auth_hint_name">Full Name</string>
-    <string name="auth_hint_email">Email (e.g., 23123456@siswa.um.edu.my)</string>
-    <string name="auth_hint_password">Password</string>
-    <string name="auth_hint_password_signup">Password (min. 6 characters)</string>
-    <string name="auth_btn_login">Login</string>
-    <string name="auth_btn_signup">Sign Up</string>
-    <string name="auth_go_to_signup">Don\'t have an account? Sign Up</string>
-    <string name="auth_go_to_login">Already have an account? Login</string>
-
+    <string name="auth_google">Continue with Google</string>
+    <string name="auth_setup">Google sign-in requires Firebase setup. See FIREBASE.md.</string>
+    <string name="auth_incomplete">Sign-in didn’t finish</string>
+    <string name="auth_account_hint">Please choose your UM Google account to sign in. Personal Google accounts can’t be used with HydroFix UM.</string>
+    <string name="auth_failed">Please choose your UM Google account. If you’re already using it, check your internet connection and try again.</string>
+    <string name="auth_retry">Try again</string>
+    <string name="auth_logout">Sign out</string>
+    <string name="auth_welcome">Welcome, %1$s</string>
+    <string name="auth_admin">Maintenance/Admin</string>
+    <string name="auth_student">Student</string>
+    <string name="auth_clear_failed">Signed out. Google could not reset the account picker.</string>
 </resources>
