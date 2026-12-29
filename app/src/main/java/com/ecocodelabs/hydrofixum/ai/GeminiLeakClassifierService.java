@@ -26,7 +26,7 @@ public class GeminiLeakClassifierService {
         "https://generativelanguage.googleapis.com/v1beta/models/";
     private static final String ENDPOINT_SUFFIX = ":generateContent";
     private static final int CONNECT_TIMEOUT_MS = 8000;
-    private static final int READ_TIMEOUT_MS = 15000;
+    private static final int READ_TIMEOUT_MS = 60000;
     private static final int MAX_IMAGE_DIM_PX = 1024;
     private static final int JPEG_QUALITY = 80;
 
