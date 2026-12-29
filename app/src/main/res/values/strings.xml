@@ -15,4 +15,30 @@
     <string name="auth_admin">Maintenance/Admin</string>
     <string name="auth_student">Student</string>
     <string name="auth_clear_failed">Signed out. Google could not reset the account picker.</string>
+
+    <!-- Module 4: ticket tracking -->
+    <string name="tickets_title">My Tickets</string>
+    <string name="tickets_subtitle">Track your submitted water fault reports</string>
+    <string name="tickets_preview_subtitle">Preview · Sample reports for design testing</string>
+    <string name="tickets_preview_label">My Tickets Preview</string>
+    <string name="tickets_open_count">Open tickets</string>
+    <string name="tickets_fixed_count">Fixed tickets</string>
+    <string name="tickets_count_value">%1$d</string>
+    <string name="tickets_section_title">Recent tickets</string>
+    <string name="tickets_filter_all">All</string>
+    <string name="tickets_filter_pending">Pending</string>
+    <string name="tickets_filter_progress">In Progress</string>
+    <string name="tickets_filter_fixed">Fixed</string>
+    <string name="tickets_empty_title">No tickets to display</string>
+    <string name="tickets_empty_body">Reports matching this status will appear here.</string>
+    <string name="tickets_unknown_status">Unknown</string>
+    <string name="tickets_unknown_location">Location unavailable</string>
+    <string name="tickets_unknown_date">Report date unavailable</string>
+    <string name="tickets_reported_at">Reported %1$s</string>
+    <string name="tickets_urgent">Urgent</string>
+    <string name="tickets_nav_home">Home</string>
+    <string name="tickets_nav_report">Report</string>
+    <string name="tickets_nav_impact">Impact</string>
+    <string name="tickets_nav_profile">Profile</string>
+    <string name="tickets_nav_unavailable">Other destinations will be connected during team integration.</string>
 </resources>

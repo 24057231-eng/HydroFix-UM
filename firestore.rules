@@ -1,0 +1,71 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && 'admin' in request.auth.token
+        && request.auth.token.admin == true;
+    }
+
+    function validNewTicket() {
+      let ticket = request.resource.data;
+      return ticket.keys().hasOnly([
+          'reporterUid', 'faculty', 'building', 'floor', 'description',
+          'photoPath', 'facilityType', 'severity', 'confidence',
+          'estimatedDailyLiters', 'estimatedDailyLitersMin',
+          'estimatedDailyLitersMax', 'estimationBasis', 'recommendedPriority',
+          'reasoning', 'isValidLeakIssue', 'needsManualReview', 'isFallback',
+          'status', 'createdAt', 'updatedAt', 'inProgressAt', 'fixedAt',
+          'maintenanceNote'
+        ])
+        && ticket.keys().hasAll([
+          'reporterUid', 'faculty', 'description', 'status', 'createdAt',
+          'updatedAt', 'inProgressAt', 'fixedAt', 'maintenanceNote'
+        ])
+        && ticket.reporterUid == request.auth.uid
+        && ticket.faculty is string
+        && ticket.faculty.size() > 0
+        && ticket.description is string
+        && ticket.description.size() > 0
+        && ticket.status == 'PENDING'
+        && ticket.createdAt == request.time
+        && ticket.updatedAt == request.time
+        && ticket.inProgressAt == null
+        && ticket.fixedAt == null
+        && ticket.maintenanceNote == '';
+    }
+
+    function validStatusUpdate() {
+      let previous = resource.data;
+      let next = request.resource.data;
+      return next.diff(previous).affectedKeys().hasOnly([
+          'status', 'updatedAt', 'inProgressAt', 'fixedAt', 'maintenanceNote'
+        ])
+        && next.updatedAt == request.time
+        && next.maintenanceNote is string
+        && (
+          (previous.status == 'PENDING'
+            && next.status == 'IN_PROGRESS'
+            && next.inProgressAt == request.time
+            && next.fixedAt == null)
+          ||
+          (previous.status == 'IN_PROGRESS'
+            && next.status == 'FIXED'
+            && next.inProgressAt == previous.inProgressAt
+            && next.fixedAt == request.time)
+        );
+    }
+
+    match /tickets/{ticketId} {
+      allow create: if signedIn() && validNewTicket();
+      allow read: if signedIn()
+        && (isAdmin() || resource.data.reporterUid == request.auth.uid);
+      allow update: if isAdmin() && validStatusUpdate();
+    }
+  }
+}
