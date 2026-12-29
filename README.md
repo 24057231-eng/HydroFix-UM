@@ -1,6 +1,6 @@
 # HydroFix UM
 
-Android app for reporting water leaks and faulty dispensers at Universiti Malaya. Built by EcoCode Labs with Java, XML layouts and Material 3. The project supports SDG 6, Clean Water and Sanitation.
+Android app for reporting water leaks and faulty dispensers at Universiti Malaya. Built with Java, XML layouts and Material 3. The project supports SDG 6, Clean Water and Sanitation.
 
 **Current status**
 
