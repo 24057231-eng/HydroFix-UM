@@ -14,6 +14,7 @@ import androidx.annotation.ColorRes;
 import androidx.core.widget.TextViewCompat;
 
 import com.ecocodelabs.hydrofixum.R;
+import com.ecocodelabs.hydrofixum.ticket.Ticket;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -31,11 +32,59 @@ public class DashboardView extends ScrollView {
     @Override
     protected void onFinishInflate() {
         super.onFinishInflate();
+        showMessage(R.string.tickets_loading);
+    }
 
-        TicketDataSource source = new SampleTicketDataSource();
-        List<TicketRecord> tickets = source.getTickets();
-        showStats(DashboardCalculator.calculate(tickets));
-        showRecentTickets(tickets);
+    public void showMessage(int message) {
+        ((TextView) findViewById(R.id.dashboardScope)).setText(message);
+        findViewById(R.id.dashboardNotice).setVisibility(View.GONE);
+        for (int id : new int[]{R.id.tvWaterSaved, R.id.tvWaterLosing, R.id.tvOpenCount,
+                R.id.tvResolution, R.id.tvResolvedCount, R.id.tvRepairTime}) {
+            ((TextView) findViewById(id)).setText(R.string.tickets_no_value);
+        }
+        ((ProgressBar) findViewById(R.id.pbResolution)).setProgress(0);
+        clearRecentTickets();
+    }
+
+    public void showSampleTickets(List<Ticket> tickets) {
+        renderTickets(tickets, R.string.sample_data, 0);
+    }
+
+    public void showTickets(List<Ticket> tickets, boolean admin, int invalidCount) {
+        renderTickets(tickets, admin ? R.string.dashboard_admin : R.string.dashboard_personal, invalidCount);
+    }
+
+    private void renderTickets(List<Ticket> tickets, int scope, int invalidCount) {
+        List<TicketRecord> records = new ArrayList<>();
+        boolean incomplete = invalidCount > 0;
+        boolean knownOpen = false;
+        boolean knownFixed = false;
+        boolean open = false;
+        boolean fixed = false;
+        for (Ticket ticket : tickets) {
+            TicketRecord record = TicketRecord.fromTicket(ticket);
+            if (record == null) {
+                incomplete = true;
+                continue;
+            }
+            records.add(record);
+            incomplete |= !record.hasEstimate();
+            if (record.isFixed()) {
+                fixed = true;
+                knownFixed |= record.hasEstimate();
+            } else {
+                open = true;
+                knownOpen |= record.hasEstimate();
+            }
+        }
+        ((TextView) findViewById(R.id.dashboardScope)).setText(scope);
+        TextView notice = findViewById(R.id.dashboardNotice);
+        notice.setText(R.string.dashboard_incomplete);
+        notice.setVisibility(incomplete ? View.VISIBLE : View.GONE);
+        showStats(DashboardCalculator.calculate(records));
+        if (fixed && !knownFixed) ((TextView) findViewById(R.id.tvWaterSaved)).setText(R.string.tickets_no_value);
+        if (open && !knownOpen) ((TextView) findViewById(R.id.tvWaterLosing)).setText(R.string.tickets_no_value);
+        showRecentTickets(records);
     }
 
     private void showStats(DashboardStats stats) {
@@ -67,6 +116,7 @@ public class DashboardView extends ScrollView {
         newestFirst.sort(Comparator.comparingLong(TicketRecord::getReportedAtMs).reversed());
 
         LinearLayout ticketList = findViewById(R.id.ticketList);
+        clearRecentTickets();
         int count = Math.min(newestFirst.size(), MAX_RECENT_TICKETS);
 
         for (int i = 0; i < count; i++) {
@@ -103,6 +153,13 @@ public class DashboardView extends ScrollView {
             }
             ticketList.addView(row);
         }
+    }
+
+    private void clearRecentTickets() {
+        LinearLayout ticketList = findViewById(R.id.ticketList);
+        // Preserve the heading and replace the records on every snapshot.
+        int rowCount = ticketList.getChildCount() - 1;
+        if (rowCount > 0) ticketList.removeViews(1, rowCount);
     }
 
     private void styleBadge(TextView view, @ColorRes int accent,

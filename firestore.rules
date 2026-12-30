@@ -12,7 +12,39 @@ service cloud.firestore {
         && request.auth.token.admin == true;
     }
 
-    function validNewTicket() {
+    function optionalString(value) {
+      return value == null || value is string;
+    }
+
+    function optionalBool(value) {
+      return value == null || value is bool;
+    }
+
+    function optionalEstimate(value) {
+      return value == null || (value is number && value >= 0);
+    }
+
+    function validAnalysis(ticket) {
+      let confidence = ticket.get('confidence', null);
+      let minimum = ticket.get('estimatedDailyLitersMin', null);
+      let nominal = ticket.get('estimatedDailyLiters', null);
+      let maximum = ticket.get('estimatedDailyLitersMax', null);
+      return ticket.get('facilityType', null) in [null, 'TAP', 'PIPE', 'TOILET', 'WATER_DISPENSER', 'UNKNOWN']
+        && ticket.get('severity', null) in [null, 'NO_LEAK', 'MINOR_DRIP', 'MODERATE_LEAK', 'SEVERE_OR_BURST', 'BROKEN_DISPENSER', 'UNKNOWN']
+        && ticket.get('recommendedPriority', null) in [null, 'NONE', 'LOW', 'MEDIUM', 'URGENT']
+        && (confidence == null || (confidence is number && confidence >= 0 && confidence <= 1))
+        && optionalEstimate(minimum) && optionalEstimate(nominal) && optionalEstimate(maximum)
+        && (minimum == null || nominal == null || minimum <= nominal)
+        && (maximum == null || nominal == null || nominal <= maximum)
+        && (minimum == null || maximum == null || minimum <= maximum)
+        && optionalString(ticket.get('estimationBasis', null))
+        && optionalString(ticket.get('reasoning', null))
+        && optionalBool(ticket.get('isValidLeakIssue', null))
+        && optionalBool(ticket.get('needsManualReview', null))
+        && optionalBool(ticket.get('isFallback', null));
+    }
+
+    function validNewTicket(ticketId) {
       let ticket = request.resource.data;
       return ticket.keys().hasOnly([
           'reporterUid', 'faculty', 'building', 'floor', 'description',
@@ -24,7 +56,7 @@ service cloud.firestore {
           'maintenanceNote'
         ])
         && ticket.keys().hasAll([
-          'reporterUid', 'faculty', 'description', 'status', 'createdAt',
+          'reporterUid', 'faculty', 'description', 'photoPath', 'status', 'createdAt',
           'updatedAt', 'inProgressAt', 'fixedAt', 'maintenanceNote'
         ])
         && ticket.reporterUid == request.auth.uid
@@ -32,6 +64,13 @@ service cloud.firestore {
         && ticket.faculty.size() > 0
         && ticket.description is string
         && ticket.description.size() > 0
+        && optionalString(ticket.get('building', null))
+        && optionalString(ticket.get('floor', null))
+        && ticket.photoPath == 'ticketPhotos/' + ticketId
+        && !exists(/databases/$(database)/documents/ticketPhotos/$(ticketId))
+        && existsAfter(/databases/$(database)/documents/ticketPhotos/$(ticketId))
+        && getAfter(/databases/$(database)/documents/ticketPhotos/$(ticketId)).data.reporterUid == request.auth.uid
+        && validAnalysis(ticket)
         && ticket.status == 'PENDING'
         && ticket.createdAt == request.time
         && ticket.updatedAt == request.time
@@ -56,16 +95,43 @@ service cloud.firestore {
           ||
           (previous.status == 'IN_PROGRESS'
             && next.status == 'FIXED'
+            && previous.inProgressAt is timestamp
+            && previous.inProgressAt <= request.time
             && next.inProgressAt == previous.inProgressAt
             && next.fixedAt == request.time)
         );
     }
 
     match /tickets/{ticketId} {
-      allow create: if signedIn() && validNewTicket();
-      allow read: if signedIn()
+      allow create: if signedIn() && validNewTicket(ticketId);
+      // A transaction may check whether its allocated ticket ID already exists.
+      allow get: if signedIn()
+        && (resource == null || isAdmin() || resource.data.reporterUid == request.auth.uid);
+      allow list: if signedIn()
         && (isAdmin() || resource.data.reporterUid == request.auth.uid);
       allow update: if isAdmin() && validStatusUpdate();
+    }
+
+    // Photo IDs match their ticket IDs. Both documents must be created in one atomic commit.
+    match /ticketPhotos/{ticketId} {
+      function validPhoto() {
+        let photo = request.resource.data;
+        let ticket = getAfter(/databases/$(database)/documents/tickets/$(ticketId));
+        return photo.keys().hasOnly(['reporterUid', 'image', 'contentType', 'createdAt'])
+          && photo.keys().hasAll(['reporterUid', 'image', 'contentType', 'createdAt'])
+          && photo.reporterUid == request.auth.uid
+          && photo.contentType == 'image/jpeg'
+          && photo.image is bytes && photo.image.size() >= 4 && photo.image.size() < 300000
+          && photo.createdAt == request.time
+          && !exists(/databases/$(database)/documents/tickets/$(ticketId))
+          && existsAfter(/databases/$(database)/documents/tickets/$(ticketId))
+          && ticket.data.reporterUid == request.auth.uid
+          && ticket.data.photoPath == 'ticketPhotos/' + ticketId
+          && ticket.data.createdAt == request.time;
+      }
+
+      allow create: if signedIn() && validPhoto();
+      allow get: if signedIn() && (isAdmin() || resource.data.reporterUid == request.auth.uid);
     }
   }
 }

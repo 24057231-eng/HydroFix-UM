@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application>
+    <application android:networkSecurityConfig="@xml/debug_network_security_config">
         <!-- Preview can be launched from Android Studio without authentication, in debug builds only. -->
         <activity
             android:name=".ticket.MyTicketsPreviewActivity"
             android:exported="true"
             android:label="@string/tickets_preview_label" />
+        <activity android:name=".ticket.TicketDetailPreviewActivity" android:exported="false" />
     </application>
 </manifest>

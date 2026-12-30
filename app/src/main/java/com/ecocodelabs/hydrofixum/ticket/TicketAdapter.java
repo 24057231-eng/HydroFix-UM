@@ -18,9 +18,15 @@ import com.google.android.material.chip.Chip;
 import java.text.DateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketViewHolder> {
     private final List<Ticket> tickets = new ArrayList<>();
+    private final Consumer<Ticket> onTicketClick;
+
+    public TicketAdapter(Consumer<Ticket> onTicketClick) {
+        this.onTicketClick = onTicketClick;
+    }
 
     public void submitTickets(List<Ticket> updatedTickets) {
         tickets.clear();
@@ -38,7 +44,10 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
 
     @Override
     public void onBindViewHolder(@NonNull TicketViewHolder holder, int position) {
-        holder.bind(tickets.get(position));
+        Ticket ticket = tickets.get(position);
+        holder.bind(ticket);
+        holder.itemView.setOnClickListener(onTicketClick == null ? null : view -> onTicketClick.accept(ticket));
+        holder.itemView.setFocusable(onTicketClick != null);
     }
 
     @Override
@@ -98,6 +107,7 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
         private void bindStatus(TicketStatus ticketStatus) {
             int background = R.color.bg_off_white;
             int stroke = R.color.border_gray;
+            int foreground = R.color.text_primary;
 
             if (ticketStatus == null) {
                 status.setText(R.string.tickets_unknown_status);
@@ -107,14 +117,17 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
                     case PENDING:
                         background = R.color.status_pending_bg;
                         stroke = R.color.status_pending;
+                        foreground = R.color.pending_text;
                         break;
                     case IN_PROGRESS:
                         background = R.color.status_progress_bg;
                         stroke = R.color.status_progress;
+                        foreground = R.color.progress_text;
                         break;
                     case FIXED:
                         background = R.color.status_fixed_bg;
                         stroke = R.color.status_fixed;
+                        foreground = R.color.fixed_text;
                         break;
                 }
             }
@@ -122,6 +135,7 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
             // A recycled card must have its colours reset for every ticket.
             status.setChipBackgroundColorResource(background);
             status.setChipStrokeColorResource(stroke);
+            status.setTextColor(itemView.getContext().getColor(foreground));
         }
     }
 }

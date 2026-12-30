@@ -27,11 +27,12 @@ public final class DashboardCalculator {
 
                 fixedCount++;
                 totalRepairHours += repairHours;
-                savedLiters += WaterLossEstimator.calculateTotalLiters(
-                        ticket.getDailyLiters(), hoursSaved);
+                if (ticket.hasEstimate()) {
+                    savedLiters += WaterLossEstimator.calculateTotalLiters(ticket.getDailyLiters(), hoursSaved);
+                }
             } else {
                 openCount++;
-                losingLitersPerDay += ticket.getDailyLiters();
+                if (ticket.hasEstimate()) losingLitersPerDay += ticket.getDailyLiters();
             }
         }
 

@@ -18,11 +18,20 @@
             android:text="@string/dashboard_title" />
 
         <TextView
+            android:id="@+id/dashboardScope"
             style="@style/HydroBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/icon_gap"
-            android:text="@string/sample_data" />
+            android:text="@string/tickets_loading" />
+
+        <TextView
+            android:id="@+id/dashboardNotice"
+            style="@style/HydroCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/icon_gap"
+            android:visibility="gone" />
 
         <!-- Top: water saved -->
         <com.google.android.material.card.MaterialCardView

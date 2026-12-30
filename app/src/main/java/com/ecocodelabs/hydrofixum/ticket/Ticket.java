@@ -14,6 +14,7 @@ public class Ticket {
     public String building;
     public String floor;
     public String description;
+    // Firestore document path: ticketPhotos/{ticketId}.
     public String photoPath;
 
     // Classification and estimates supplied by Module 3.

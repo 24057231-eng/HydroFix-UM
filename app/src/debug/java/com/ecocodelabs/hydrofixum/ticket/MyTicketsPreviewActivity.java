@@ -1,6 +1,7 @@
 package com.ecocodelabs.hydrofixum.ticket;
 
 import android.os.Bundle;
+import android.content.Intent;
 import android.widget.TextView;
 
 import com.ecocodelabs.hydrofixum.R;
@@ -25,7 +26,13 @@ public class MyTicketsPreviewActivity extends MyTicketsActivity {
         showTickets(createSampleTickets());
     }
 
-    private List<Ticket> createSampleTickets() {
+    @Override
+    protected void openPreviewTicket(Ticket ticket) {
+        startActivity(new Intent(this, TicketDetailPreviewActivity.class)
+                .putExtra(TicketDetailActivity.EXTRA_TICKET_ID, ticket.id));
+    }
+
+    static List<Ticket> createSampleTickets() {
         return Arrays.asList(
                 sampleTicket("sample-001", "FSKTM", "Block A", "Ground floor",
                         "Tap leaking continuously near the restroom.", FacilityType.TAP,
@@ -45,7 +52,7 @@ public class MyTicketsPreviewActivity extends MyTicketsActivity {
         );
     }
 
-    private Ticket sampleTicket(String id, String faculty, String building, String floor,
+    private static Ticket sampleTicket(String id, String faculty, String building, String floor,
                                 String description, FacilityType facility, LeakSeverity severity,
                                 TicketStatus status, long hoursAgo) {
         Ticket ticket = new Ticket();

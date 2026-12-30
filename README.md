@@ -4,7 +4,7 @@ Android app for reporting water leaks and faulty dispensers at Universiti Malaya
 
 **Current status**
 
-Google sign-in is live. Report validates a local draft and displays a summary. Impact uses three sample tickets. Submitting a report will **not** create a ticket or change the dashboard.
+The app works with Firebase's Spark plan using Google sign-in and Cloud Firestore. Students submit fault reports with compressed JPEG photographs stored as Firestore Blobs, view live repair updates and explore impact metrics. Maintenance administrators can accept and complete repairs. Android local notifications use confirmed Firestore events and scheduled background checks. Configuration and integration testing are documented in the [Firebase integration guide](docs/FIREBASE_INTEGRATION.md).
 
 ## Test Google sign-in with the GitHub Actions APK
 
@@ -19,12 +19,12 @@ You can test Google sign-in without setting up Android Studio, downloading Fireb
 
 | Tab | What works here |
 | --- | --- |
-| Tickets | Placeholder for Module 4 tracking. |
-| Report | Camera preview, gallery, location and fault details, local validation. |
-| Impact | Sample metrics and recent tickets. |
+| Tickets | Account-scoped live reports, status/urgency filters, repair timeline, photo and maintenance actions. |
+| Report | Camera preview, gallery, location, manual severity and atomic Firestore ticket/photo submission with retry. JPEGs are compressed below 300 KB. |
+| Impact | Estimated savings, still-losing water, resolution metrics and recent reports from the same live query. |
 | Profile | Google account details, role, theme, permissions, About and sign-out. |
 
-The AI classifier and estimator live in [Module 3](app/src/main/java/com/ecocodelabs/hydrofixum/ai). See the [Module 3 API contract](docs/MODULE3_API_CONTRACT.md) for integration details. The AI test screen is separate from Report. Notification permission alone does not deliver ticket updates.
+The AI classifier and estimator live in [Module 3](app/src/main/java/com/ecocodelabs/hydrofixum/ai). See the [Module 3 API contract](docs/MODULE3_API_CONTRACT.md) for integration details. The report form currently accepts manual severity and uses `TicketDraft` to map the final Module 3 result when the classifier is connected. Local notifications use confirmed ticket snapshots, with Android WorkManager providing best-effort background checks every 30 minutes.
 
 ## Developer documentation
 
@@ -32,5 +32,5 @@ The AI classifier and estimator live in [Module 3](app/src/main/java/com/ecocode
 | --- | --- |
 | [UI design system](docs/UI_DESIGN_SYSTEM.md) | Colors, themes, typography, dimensions and reusable XML components |
 | [Module 3 API contract](docs/MODULE3_API_CONTRACT.md) | AI classification and water-loss estimation |
-| [Firebase integration](docs/FIREBASE_INTEGRATION.md) | Current Report behavior, photo uploads, proposed ticket fields and access rules |
-| [Impact dashboard](docs/IMPACT_DASHBOARD.md) | Sample tickets, calculation formulas and moving to live Firestore data |
+| [Firebase integration](docs/FIREBASE_INTEGRATION.md) | Spark configuration, Firestore photo Blobs, ticket schema, permissions, notifications and integration tests |
+| [Impact dashboard](docs/IMPACT_DASHBOARD.md) | Sample calculations and live Firestore dashboard behavior |

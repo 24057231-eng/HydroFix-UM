@@ -18,6 +18,7 @@
         android:paddingEnd="16dp">
 
         <TextView
+            android:id="@+id/ticketsTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="@string/tickets_title"
@@ -168,8 +169,23 @@
                     android:layout_height="wrap_content"
                     android:text="@string/tickets_filter_fixed" />
 
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/ticketsFilterUrgent"
+                    style="@style/Widget.HydroFixUM.TicketFilter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tickets_urgent"
+                    android:visibility="gone" />
+
             </com.google.android.material.chip.ChipGroup>
         </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/ticketsDataNotice"
+            style="@style/HydroCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
 
         <FrameLayout
             android:layout_width="match_parent"
@@ -223,24 +239,34 @@
                     android:textSize="14sp" />
 
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/ticketsMessagePanel"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/ticketsMessage"
+                    style="@style/HydroBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/ticketsRetry"
+                    style="@style/HydroButton.Outlined"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/tickets_retry"
+                    android:visibility="gone" />
+            </LinearLayout>
         </FrameLayout>
 
     </LinearLayout>
-
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/border_gray" />
-
-    <com.google.android.material.bottomnavigation.BottomNavigationView
-        android:id="@+id/ticketsNavigation"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/surface_white"
-        app:itemIconSize="24dp"
-        app:itemIconTint="@color/ticket_navigation_icon"
-        app:itemTextColor="@color/ticket_navigation_text"
-        app:labelVisibilityMode="labeled"
-        app:menu="@menu/ticket_bottom_navigation" />
 
 </LinearLayout>
