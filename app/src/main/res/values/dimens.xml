@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen & Element Spacing -->
+    <dimen name="screen_padding">16dp</dimen>
+    <dimen name="spacing_section">24dp</dimen>
+    <dimen name="spacing_card">12dp</dimen>
+    <dimen name="spacing_small">8dp</dimen>
+
+    <!-- Component Sizes & Radii -->
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_radius">12dp</dimen>
+    <dimen name="card_radius">12dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_elevation">2dp</dimen>
+    <dimen name="input_height">52dp</dimen>
+    <dimen name="input_radius">8dp</dimen>
+    <dimen name="badge_radius">16dp</dimen>
+
+    <!-- Typography -->
+    <dimen name="text_screen_title">24sp</dimen>
+    <dimen name="text_section_heading">18sp</dimen>
+    <dimen name="text_card_title">16sp</dimen>
+    <dimen name="text_body">14sp</dimen>
+    <dimen name="text_caption">12sp</dimen>
+    <dimen name="section_gap">@dimen/spacing_section</dimen>
+    <dimen name="component_gap">@dimen/spacing_card</dimen>
+    <dimen name="icon_gap">@dimen/spacing_small</dimen>
+    <dimen name="touch_target">@dimen/button_height</dimen>
+    <dimen name="field_radius">@dimen/input_radius</dimen>
+    <dimen name="navigation_height">64dp</dimen>
+    <!-- Bar height plus the gap above the system navigation area. -->
+    <dimen name="navigation_clearance">80dp</dimen>
+    <dimen name="report_preview_height">128dp</dimen>
+    <dimen name="impact_gauge">96dp</dimen>
+</resources>

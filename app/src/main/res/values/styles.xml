@@ -1,0 +1,86 @@
+<resources>
+    <style name="HydroBody" parent="TextAppearance.HydroFix.Body" />
+    <style name="HydroTitle" parent="TextAppearance.HydroFix.Title" />
+    <style name="HydroProfileName" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">@dimen/text_section_heading</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="HydroHeading" parent="TextAppearance.HydroFix.SectionHeading" />
+    <style name="HydroCardTitle" parent="HydroHeading">
+        <item name="android:textSize">@dimen/text_card_title</item>
+    </style>
+    <style name="HydroCaption" parent="TextAppearance.HydroFix.Caption" />
+    <style name="HydroBadge" parent="HydroCaption">
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingLeft">12dp</item>
+        <item name="android:paddingRight">12dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:background">@drawable/bg_badge</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="HydroButton" parent="Widget.HydroFix.PrimaryButton" />
+    <style name="HydroButton.Outlined" parent="Widget.HydroFix.OutlinedButton">
+        <item name="backgroundTint">@color/surface_white</item>
+    </style>
+    <style name="HydroCard" parent="Widget.HydroFix.Card">
+        <item name="cardElevation">0dp</item>
+        <item name="contentPadding">@dimen/card_padding</item>
+    </style>
+    <style name="HydroField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/field_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/field_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/field_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/field_radius</item>
+        <item name="boxBackgroundColor">@color/surface_white</item>
+        <item name="boxStrokeColor">@color/field_stroke</item>
+        <item name="hintTextColor">@color/action_text</item>
+    </style>
+    <style name="HydroNavigationIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">72dp</item>
+        <item name="android:height">44dp</item>
+        <item name="marginHorizontal">4dp</item>
+        <item name="android:color">@color/navigation_highlight</item>
+    </style>
+
+    <style name="HydroTabPage">
+        <item name="android:fillViewport">true</item>
+        <item name="android:clipToPadding">false</item>
+        <item name="android:paddingBottom">@dimen/navigation_clearance</item>
+    </style>
+    <style name="HydroListCard" parent="HydroCard">
+        <item name="contentPadding">0dp</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/component_gap</item>
+    </style>
+    <style name="HydroActionRow" parent="HydroCardTitle">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:padding">@dimen/card_padding</item>
+        <item name="android:drawablePadding">@dimen/component_gap</item>
+        <item name="drawableEndCompat">@drawable/ic_chevron</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="HydroThemeOption" parent="Widget.Material3.CompoundButton.RadioButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">@dimen/touch_target</item>
+        <item name="android:paddingStart">@dimen/icon_gap</item>
+        <item name="android:paddingEnd">@dimen/icon_gap</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">@dimen/text_card_title</item>
+    </style>
+    <style name="HydroDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">@dimen/card_padding</item>
+        <item name="android:layout_marginEnd">@dimen/card_padding</item>
+        <item name="android:background">@color/border_gray</item>
+    </style>
+</resources>
