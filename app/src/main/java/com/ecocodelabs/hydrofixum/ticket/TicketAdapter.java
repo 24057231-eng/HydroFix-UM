@@ -32,7 +32,7 @@ public class TicketAdapter extends RecyclerView.Adapter<TicketAdapter.TicketView
     @Override
     public TicketViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View item = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.item_ticket, parent, false);
+                .inflate(R.layout.item_tracking_ticket, parent, false);
         return new TicketViewHolder(item);
     }
 

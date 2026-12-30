@@ -185,7 +185,7 @@
                 android:paddingTop="4dp"
                 android:paddingBottom="12dp"
                 tools:itemCount="3"
-                tools:listitem="@layout/item_ticket" />
+                tools:listitem="@layout/item_tracking_ticket" />
 
             <LinearLayout
                 android:id="@+id/ticketsEmptyState"
