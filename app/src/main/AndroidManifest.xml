@@ -37,6 +37,9 @@
             android:windowSoftInputMode="adjustResize"/>
 
         <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".ticket.TicketDetailActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
 
         <!-- Standalone test screen for Module 3 only; set exported="false" or remove before final submission -->
         <activity

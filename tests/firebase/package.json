@@ -1,0 +1,10 @@
+{
+  "name": "hydrofix-rules-tests",
+  "private": true,
+  "scripts": { "test": "node --test rules.test.cjs" },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.0.0",
+    "firebase-admin": "^13.0.0"
+  }
+}

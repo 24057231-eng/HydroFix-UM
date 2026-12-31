@@ -18,7 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.button.MaterialButton;
 
-final class MainTabs extends OnBackPressedCallback {
+public final class MainTabs extends OnBackPressedCallback {
     private final BottomNavigationView navigation;
 
     private final LinearLayout actions;
@@ -29,7 +29,7 @@ final class MainTabs extends OnBackPressedCallback {
     private boolean expanded;
     private boolean typing;
 
-    MainTabs(View root) {
+    public MainTabs(View root) {
         super(false);
         actions = root.findViewById(R.id.bottomActions);
         menu = root.findViewById(R.id.expandNavigation);

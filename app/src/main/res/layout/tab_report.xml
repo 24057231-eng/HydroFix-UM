@@ -136,6 +136,29 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="@string/report_label_severity"
+            android:textAppearance="@style/TextAppearance.HydroFix.Body"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spinnerReportSeverity"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/input_height"
+            android:layout_marginTop="4dp"
+            android:background="@color/surface_white" />
+
+        <TextView
+            style="@style/HydroCaption"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="@dimen/spacing_card"
+            android:text="@string/report_severity_help" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
             android:text="@string/label_description"
             android:textAppearance="@style/TextAppearance.HydroFix.Body"
             android:textStyle="bold" />
@@ -156,5 +179,20 @@
                 android:hint="@string/hint_description"
                 android:inputType="textMultiLine" />
         </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:id="@+id/reportSubmitState"
+            style="@style/HydroBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/reportDiscardPending"
+            style="@style/HydroButton.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/report_discard_draft"
+            android:visibility="gone" />
     </LinearLayout>
 </ScrollView>

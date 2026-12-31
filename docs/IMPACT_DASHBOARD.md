@@ -21,13 +21,11 @@
 | Resolution rate | Fixed count divided by total count | 2 of 3, shown as 67% |
 | Average repair time | Mean repair duration of fixed tickets | 30.0 h |
 
-`DashboardView.onFinishInflate()` reads `TicketDataSource.getTickets()` once. It calculates metrics from the full list, then displays up to five records sorted by report time, newest first. [TicketRecord](../app/src/main/java/com/ecocodelabs/hydrofixum/dashboard/TicketRecord.java) treats a null `fixedAtMs` as open. The sample source never reads the Report form.
+The original sample source remains available for calculator regression tests. The debug-only Tickets preview also renders its own five sample reports in the dashboard using the same mapping and calculation code.
 
-## Replace sample data with Firestore
+## Live Firestore data
 
-First review the [Firebase setup and ticket fields](FIREBASE_INTEGRATION.md). The following steps describe the planned integration.
-
-The current interface returns a synchronous list. Introduce a listener or callback instead of blocking the UI thread. Start listening after authentication in `MainActivity.onStart()` and remove the listener in `onStop()` and on sign-out. Clear previous account data when the user changes.
+First review the [Firebase setup and ticket fields](FIREBASE_INTEGRATION.md). `MainActivity` starts the authorised `TicketRepository` query after authentication and removes the listener in `onStop()` and on sign-out. The confirmed snapshot is shared by Tickets and Impact, and previous account data is cleared when the query changes.
 
 For a **personal dashboard**, use a query scoped to the signed-in reporter. The draft rules restrict ordinary users to their own tickets. This Java example assumes the Firestore SDK has been added and `user` is the authenticated Firebase user.
 
@@ -37,9 +35,8 @@ Query ownTickets = FirebaseFirestore.getInstance()
         .whereEqualTo("reporterUid", user.getUid());
 ```
 
-- Subscribe with `addSnapshotListener` and retain the returned `ListenerRegistration`. Map `facilityType` and `severity` with `FacilityType.fromCode()` and `LeakSeverity.fromCode()`. Convert Firestore timestamps with `toDate().getTime()`. Pass the estimate as a double to `TicketRecord`.
-- Map `createdAt` to `reportedAtMs` and `fixedAt` to nullable `fixedAtMs`. Wait for pending server timestamps. Flag inconsistent status/date pairs, negative durations and missing estimates instead of inventing values.
-- Replace the one-time sample initialization with a render method that calls `showStats(DashboardCalculator.calculate(records))` and `showRecentTickets(records)`. Clear previous ticket rows while preserving the heading. Limit only the recent list to five.
-- Remove the Sample data badge for live results. Show loading, empty and error states separately. Never substitute sample numbers after a failed read.
+- `TicketRecord.fromTicket()` maps `facilityType`, `severity`, `estimatedDailyLiters`, `createdAt` and `fixedAt` using the shared data model. Unknown estimates remain nullable. Invalid lifecycle/date pairs are flagged.
+- `DashboardView.showTickets()` calculates metrics using the full confirmed list and replaces the recent rows while retaining the heading. The recent list is limited to five. The existing seven-day repair baseline and formulas are preserved.
+- The scope badge identifies the current account's reports or all authorised maintenance reports. Loading, empty, incomplete data and read errors have explicit UI states.
 
 For **UM-wide impact**, use a trusted backend to compute a read-only summary, for example `analytics/campus`, from validated tickets. Publish totals, counts and repair time without names, photos or notes. Keep recent tickets scoped to the viewer. A personal query cannot produce campus-wide totals.
